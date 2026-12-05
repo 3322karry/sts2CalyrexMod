@@ -18,6 +18,7 @@
     <!-- 目标游戏大版本：107（稳定，默认）/ 113（beta）；113 会启用 GAME_113 条件编译 -->
     <GameVersion Condition="'$(GameVersion)' == ''">107</GameVersion>
     <DefineConstants Condition="'$(GameVersion)' == '113'">$(DefineConstants);GAME_113</DefineConstants>
+    <DefineConstants Condition="'$(GameVersion)' == '114'">$(DefineConstants);GAME_113;GAME_114</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

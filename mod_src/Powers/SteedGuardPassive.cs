@@ -99,7 +99,11 @@ public sealed class SteedGuardPassive : PowerModel
         {
             // 两马都死：玩家直接承受（绕开转移，避免递归）
             MegaCrit.Sts2.Core.Logging.Log.Info($"[CalyrexMod] SteedGuardPassive: no steeds alive, player takes {remaining}");
+#if GAME_114
+            base.Owner.LoseHpInternal(remaining, false);
+#else
             base.Owner.LoseHpInternal(remaining, ValueProp.Unblockable | ValueProp.Unpowered);
+#endif
         }
         MegaCrit.Sts2.Core.Logging.Log.Info($"[CalyrexMod-SG] Transfer END remaining={remaining}");
     }
