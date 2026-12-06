@@ -16,7 +16,7 @@ public sealed class FrozenPower : PowerModel
     public override PowerStackType StackType => PowerStackType.Counter;
 
     // 被冰冻的目标攻击时，其造成的伤害减少 35%
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, MegaCrit.Sts2.Core.Entities.Cards.CardPlay? cardPlay)
     {
         if (dealer != base.Owner)
         {

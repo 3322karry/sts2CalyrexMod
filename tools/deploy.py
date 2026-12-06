@@ -7,7 +7,10 @@ Steps:
   3. pack build/CalyrexMod.pck (tools/make_pck.py)
   4. copy dll + pck to the game's mods folder
 
-Run:  python tools/deploy.py
+Run:
+  python tools/deploy.py                 # full build + deploy to game mods
+  python tools/deploy.py --stage-only    # build/stage/pck only, never touches the game dir
+  python tools/deploy.py --no-deploy     # alias of --stage-only
 """
 import os
 import shutil
@@ -99,10 +102,13 @@ def stage() -> None:
     print("staged OK")
 
 
-def main() -> None:
+def main(stage_only: bool = False) -> None:
     run("python tools/gen_tres.py")
     stage()
     run("python tools/make_pck.py")
+    if stage_only:
+        print("STAGE-ONLY: build/CalyrexMod.pck updated, game mods directory untouched")
+        return
     os.makedirs(GAME_MODS, exist_ok=True)
     # dll: 最新构建在 bin/Release/net9.0（build/ 只是旧产物目录）
     dll = os.path.join(ROOT, "bin", "Release", "net9.0", "CalyrexMod.dll")
@@ -115,4 +121,15 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Build/stage CalyrexMod resources and pack the pck.")
+    parser.add_argument(
+        "--stage-only",
+        "--no-deploy",
+        dest="stage_only",
+        action="store_true",
+        help="only gen_tres + stage + make_pck; never copy anything into the game's mods directory",
+    )
+    args = parser.parse_args()
+    main(stage_only=args.stage_only)

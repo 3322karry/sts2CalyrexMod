@@ -204,21 +204,8 @@ public static class ModEntry
     {
         try
         {
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.BlackWhiteCarrot));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.SereneGrace));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.FocusSash));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.NeverMeltIce));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.SpellTag));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.Eviolite));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.Multiscale));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.ExpShare));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.MiracleSeed));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.LoadedDice));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.Disguise));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.SnowCarrot));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.KingRock));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.AbilityCapsule));
-            SavedPropertiesTypeCache.InjectTypeIntoCache(typeof(CalyrexMod.Relics.LeagueWeakRelic));
+            // 0.111.1 起 SavedPropertiesTypeCache 已移除，序列化属性缓存由 ModelIdSerializationCache.Init 统一构建
+            Log.Info($"[{ModInfo.ModId}] skip SavedPropertiesTypeCache injection (built-in, 0.111.1+)");
         }
         catch (Exception ex)
         {

@@ -10,7 +10,7 @@ public sealed class Multiscale : RelicModel
     public override RelicRarity Rarity => RelicRarity.Uncommon;
 
     // 满血时受到伤害减 50%
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, MegaCrit.Sts2.Core.Entities.Cards.CardPlay? cardPlay)
     {
         if (target != base.Owner?.Creature || !props.IsPoweredAttack())
         {

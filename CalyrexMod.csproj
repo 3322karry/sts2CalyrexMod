@@ -58,12 +58,13 @@
   </Target>
 
   <!-- 教程：Godot 命令行导出 pck（需先安装 Godot 编辑器并配置导出预设） -->
-  <Target Name="ExportPck" AfterTargets="Build" Condition="Exists('$(GodotExe)')">
+  <!-- -p:SkipPckTargets=true 可跳过下方两个自动打包/部署 target（隔离构建用，默认行为不变） -->
+  <Target Name="ExportPck" AfterTargets="Build" Condition="'$(SkipPckTargets)' != 'true' and Exists('$(GodotExe)')">
     <Exec Command="&quot;$(GodotExe)&quot; --headless --export-pack &quot;Windows Desktop&quot; &quot;$(Sts2Dir)/mods/$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;" ContinueOnError="WarnAndContinue" />
   </Target>
 
   <!-- 备选：手写 pck 打包（游戏 png 无 .import 时用，本项目当前默认走这个） -->
-  <Target Name="PackPckLegacy" AfterTargets="Build" Condition="!Exists('$(GodotExe)')">
+  <Target Name="PackPckLegacy" AfterTargets="Build" Condition="'$(SkipPckTargets)' != 'true' and !Exists('$(GodotExe)')">
     <Exec Command="python tools/deploy.py" ContinueOnError="WarnAndContinue" />
   </Target>
 

@@ -1,5 +1,14 @@
 # Changelog / 更新日志
 
+## v1.3.05.111.1 (2026-12-06)
+
+### Changes / 改动
+- 适配《杀戮尖塔 2》v0.111.1（Steam public 正式分支，build 26655341）
+- 兼容 0.111.1 API：伤害结算钩子新增 `CardPlay?` 参数（`ModifyDamageAdditive` / `ModifyDamageMultiplicative`、`CreatureCmd.Damage`、`AttackCommand.FromCard`）
+- `AfterBlockBroken` 签名变更为 `(PlayerChoiceContext, Creature target, Creature? breaker)`（混乱 PanicPower 同步）
+- 0.111.1 移除 `SavedPropertiesTypeCache`，遗物 `[SavedProperty]` 序列化缓存改由内置 `ModelIdSerializationCache` 统一构建
+- 本版本为 0.111.1 公开分支专用构建；仅完成编译/打包验证，未实机运行
+
 ## v1.3.04.107.1 (2026-10-31)
 
 ### Changes / 改动

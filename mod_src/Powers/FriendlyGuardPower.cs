@@ -13,7 +13,7 @@ public sealed class FriendlyGuardPower : PowerModel
     public override PowerStackType StackType => PowerStackType.Counter;
 
     // 我方（所有玩家）受伤减 25%
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, MegaCrit.Sts2.Core.Entities.Cards.CardPlay? cardPlay)
     {
         if (target?.Player == null)
         {

@@ -63,9 +63,9 @@ public sealed class PanicPower : PowerModel
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
-    public override async Task AfterBlockBroken(Creature creature)
+    public override async Task AfterBlockBroken(PlayerChoiceContext choiceContext, Creature target, Creature? breaker)
     {
-        if (creature != base.Owner)
+        if (target != base.Owner)
         {
             return;
         }

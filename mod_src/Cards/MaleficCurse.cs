@@ -40,7 +40,7 @@ protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay
         decimal hpLoss = base.Owner.Creature.CurrentHp / 2m;
         if (hpLoss > 0m)
         {
-            await CreatureCmd.Damage(choiceContext, base.Owner.Creature, hpLoss, ValueProp.Unblockable | ValueProp.Unpowered, null, this);
+            await CreatureCmd.Damage(choiceContext, base.Owner.Creature, hpLoss, ValueProp.Unblockable | ValueProp.Unpowered, null, this, null);
         }
 
         // 敌人获得等量于丰饶层数的灾厄

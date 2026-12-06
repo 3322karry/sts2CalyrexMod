@@ -50,7 +50,7 @@ public sealed class StoredPower : CardModel
         decimal total = base.DynamicVars.Damage.BaseValue + buffs * base.DynamicVars["PerBuff"].BaseValue;
 
         await DamageCmd.Attack(total)
-            .FromCard(this)
+            .FromCard(this, null)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);

@@ -48,7 +48,7 @@ public sealed class GrassKnot : CardModel
         damage = System.Math.Min(damage, cap);
 
         var result = await DamageCmd.Attack(damage)
-            .FromCard(this)
+            .FromCard(this, null)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);

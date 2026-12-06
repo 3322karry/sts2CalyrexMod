@@ -47,7 +47,7 @@ protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay
         decimal total = base.DynamicVars.Damage.BaseValue + abundance * base.DynamicVars["PerAbundance"].BaseValue;
 
         await DamageCmd.Attack(total)
-            .FromCard(this)
+            .FromCard(this, null)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);

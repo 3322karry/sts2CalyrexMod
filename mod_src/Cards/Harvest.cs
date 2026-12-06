@@ -61,7 +61,7 @@ protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay
 
         decimal damage = consumed * base.DynamicVars["PerLayer"].BaseValue;
         await DamageCmd.Attack(damage)
-            .FromCard(this)
+            .FromCard(this, null)
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
