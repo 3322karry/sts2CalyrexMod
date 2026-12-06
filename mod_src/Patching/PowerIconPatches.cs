@@ -18,6 +18,8 @@ public static class PowerIconPatches
             MountedGlastrier => "res://CalyrexMod/icons/markers/mounted_glastrier.tres",
             MountedSpectrier => "res://CalyrexMod/icons/markers/mounted_spectrier.tres",
             SteedGuard => "res://CalyrexMod/icons/markers/steed_guard.tres",
+            SteedGuardPassive => "res://CalyrexMod/icons/markers/steed_guard.tres",
+            SteedTargetablePower => "res://CalyrexMod/icons/markers/steed_guard.tres",
             DynamaxFormPower => "res://CalyrexMod/icons/markers/dynamax_form.tres",
             TemporaryThornsPower => "res://CalyrexMod/icons/markers/temp_thorns.tres",
             HelpingHandPower => "res://CalyrexMod/icons/markers/helping_hand.tres",

@@ -7,7 +7,9 @@
 - 兼容 0.111.1 API：伤害结算钩子新增 `CardPlay?` 参数（`ModifyDamageAdditive` / `ModifyDamageMultiplicative`、`CreatureCmd.Damage`、`AttackCommand.FromCard`）
 - `AfterBlockBroken` 签名变更为 `(PlayerChoiceContext, Creature target, Creature? breaker)`（混乱 PanicPower 同步）
 - 0.111.1 移除 `SavedPropertiesTypeCache`，遗物 `[SavedProperty]` 序列化缓存改由内置 `ModelIdSerializationCache` 统一构建
-- 本版本为 0.111.1 公开分支专用构建；仅完成编译/打包验证，未实机运行
+- 0.111.1 实机验证通过：角色选择、开局（复生之母）、第一场战斗（双马召唤 / 卡牌 / 能量 / 卡框 / 图标）均正常
+- 修复 0.111 的 AtlasManager 接管问题：`SteedGuardPassive` / `SteedTargetablePower` 直接使用 `steed_guard.tres`，`EnergyIconHelper.GetPath("calyrex")` 直接指向 `res://CalyrexMod/icons/energy_calyrex.tres`（不再依赖 `res://images/atlases/*.sprites/*.tres` 的 pck 路径注入）
+- 本版本为 0.111.1 公开分支专用构建；战斗内数值/长局/联机仍待进一步回归
 
 ## v1.3.04.107.1 (2026-10-31)
 
