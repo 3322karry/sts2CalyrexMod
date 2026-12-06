@@ -304,3 +304,19 @@ python -X utf8 tools/release.py v1.2.43.107.1 --note "改动" --steam-note "Engl
 - 行为：`Abundance.AfterCombatEnd` 读取配置 → 关闭时只打日志 `Abundance: combat heal disabled by config`；开启时对每个存活玩家 `CreatureCmd.Heal(heal, playAnim:false)` 并打日志 `Abundance: combat end heal N (stacks=…, percent=…)`。
 - **改配置需要重启游戏**（没有热重载；也没做游戏内设置 UI —— 纯原生 mod 没有 BaseLib/RitsuLib 的设置框架）。
 - 真机验证（2026-10-25，测试机蕾冠王 run）：开启时 4 层丰饶 → 战斗结束 `heal 2`；配置改 false 后同样 4 层 → 只记录 `disabled by config`，血量不变。
+
+---
+
+## 13. v0.111.1 public 分支（2026-12-06）
+
+- **分支**：`public-0.111`（从 `master` 拉出，`v1.3.05.111.1`；已推到 origin，tag `v1.3.05.111.1`）。
+- **目标**：Steam public 正式分支 **v0.111.1**（build 26655341，`sts2.dll` SHA256 `3FB1FA1B…F654D5`）。
+- **0.111 API 结论**：伤害钩子/CardPlay/`SavedPropertiesTypeCache` 已是 0.113 形态；`AfterDeath` 仍是旧签名。
+  详细逐项适配见 `docs/DEV_1.3.05-public.md`。
+- **构建**：
+  `dotnet build CalyrexMod.csproj -c Release -p:GameVersion=107 -p:GameLibsDir=libs\game-0.111.1 -p:Sts2Dir=D:\vibeprograms\.dsh-tmp\sts2-isolated -p:SkipPckTargets=true`
+- **实机验证**：0.111.1 客户端 角色选择 / 复生之母开局 / 第一场战斗（双马召唤、手牌、能量、图标）通过；
+  马标记 power 图标与 calyrex 能量图标已适配 0.111 的 `AtlasManager`（`EnergyIconHelper.GetPath` + `PowerIconPatches`）。
+- **产物**：dll `8A4DB5D5…BB25A`（414,720 B）、pck `CAE91FF5…C19B8A0`（272,647,028 B）、json `229D701B…AD875`。
+- **发布**：Steam 工坊正式条目 `3790420158` 已更新到 `v1.3.05.111.1`；工坊支持分支 `public`（max=public），BETA 条目不动。
+- **注意**：`CalyrexMod.json` 已加 `min_game_version=0.111.1`；版本字符串仍非 SemVer（加载器仅告警，不影响加载）。

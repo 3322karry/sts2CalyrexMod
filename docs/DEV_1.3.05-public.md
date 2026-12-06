@@ -40,5 +40,16 @@
 ## 验证状态
 
 - 构建：0 error（36 条既有 nullable/using 警告）。
-- 产物：`bin/Release/net9.0/CalyrexMod.dll`、`build/CalyrexMod.pck`、`CalyrexMod.json`。
-- **未实机运行**：0.111.1 客户端加载/战斗回归未验证。
+- 产物：`bin/Release/net9.0/CalyrexMod.dll`（SHA256 `8A4DB5D5…BB25A`）、`build/CalyrexMod.pck`（SHA256 `CAE91FF5…C19B8A0`）、`CalyrexMod.json`（`min_game_version=0.111.1`）。
+- **实机验证（2026-12-06，Steam public build 26655341 / v0.111.1）**：
+  - 角色选择：蕾冠王可选，立绘/背景/初始遗物/黑白萝卜描述正常。
+  - 开局：复生之母事件正常；进入第一场战斗，雪暴马/灵幽马按黑白萝卜召唤（11/11），卡牌/能量/卡框/费用图标正常。
+  - 无 `MissingMethodException` / `DuplicateModelException` / `MissingFieldException`；马标记 power 图标与 calyrex 能量图标在 0.111 的 `AtlasManager` 机制下已修复（`PowerIconPatches` + `EnergyIconHelper.GetPath`）。
+- 未覆盖：长局数值/事件/Boss/联机/存档读档；`eternatus_boss.png` run_history 缺图仍为已知 P3 噪声。
+
+## 发布记录
+
+- GitHub：`public-0.111` 分支 + tag `v1.3.05.111.1` 已推送。
+- Steam 工坊（正式条目 `3790420158`「蕾冠王模组-CalyrexMod」）已更新到 v1.3.05.111.1，changeNote 英文；工坊支持分支仍为 `public`（max=public）。
+- BETA 条目（0.114）保持不变。
+
