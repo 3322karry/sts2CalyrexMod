@@ -4,6 +4,17 @@
 
 > **[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3790420158) 可直接订阅游玩**（本仓库为源码版）。
 
+## 版本与兼容
+
+| 模组版本 | 游戏版本 | Steam 分支 | 发布页 |
+|---|---|---|---|
+| `v1.3.05.111.1` | v0.111.1 | public（正式） | [Release](https://github.com/3322karry/sts2CalyrexMod/releases/tag/v1.3.05.111.1) |
+| `v1.3.05.107.1` | v0.107.1 | public（旧） | [Release](https://github.com/3322karry/sts2CalyrexMod/releases/tag/v1.3.05.107.1) |
+| `v1.3.05.113.1` | v0.113.1 | public-beta | [Release](https://github.com/3322karry/sts2CalyrexMod/releases/tag/v1.3.05.113.1) |
+| `v1.3.06.114.0` | v0.114.0 | public-beta | [Release](https://github.com/3322karry/sts2CalyrexMod/releases/tag/v1.3.06.114.0) |
+
+- 工坊：[正式版](https://steamcommunity.com/sharedfiles/filedetails/?id=3790420158) · [BETA 0.113/0.114](https://steamcommunity.com/sharedfiles/filedetails/?id=3839017254)
+- 东尼算法适配：[蕾冠王兼容](https://steamcommunity.com/sharedfiles/filedetails/?id=3851237319)（需同时订阅 Auto-Anthonyology 与蕾冠王模组）
 > 先说明白：图片资源还没做完。卡面大部分还是占位图，一些图标和背景是临时凑的，后面会慢慢补。内容本身是完整的，能从头玩到尾。
 
 ## 功能
