@@ -3,9 +3,10 @@
   "name": "Calyrex Mod",
   "author": "LampyStar_灯星兰",
   "description": "A Slay the Spire 2 mod themed around Calyrex (Ride the Twin Heroes!).",
-  "version": "v1.3.06.114.0",
+  "version": "v1.3.07.115.0",
   "has_pck": true,
   "has_dll": true,
   "affects_gameplay": true,
-  "dependencies": []
+  "dependencies": [],
+  "min_game_version": "0.115.0"
 }

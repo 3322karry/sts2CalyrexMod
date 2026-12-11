@@ -19,6 +19,7 @@
     <GameVersion Condition="'$(GameVersion)' == ''">107</GameVersion>
     <DefineConstants Condition="'$(GameVersion)' == '113'">$(DefineConstants);GAME_113</DefineConstants>
     <DefineConstants Condition="'$(GameVersion)' == '114'">$(DefineConstants);GAME_113;GAME_114</DefineConstants>
+    <DefineConstants Condition="'$(GameVersion)' == '115'">$(DefineConstants);GAME_113;GAME_114;GAME_115</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

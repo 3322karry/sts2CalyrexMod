@@ -22,7 +22,11 @@ public sealed class SteedGuardPassive : PowerModel
     private bool _isTransferring;
 
     // 玩家受到的攻击伤害：减为 0（马承受），记录原伤害
+#if GAME_115
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming timing)
+#else
     public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+#endif
     {
         if (target != base.Owner || _isTransferring)
         {
