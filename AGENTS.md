@@ -320,3 +320,13 @@ python -X utf8 tools/release.py v1.2.43.107.1 --note "改动" --steam-note "Engl
 - **产物**：dll `8A4DB5D5…BB25A`（414,720 B）、pck `CAE91FF5…C19B8A0`（272,647,028 B）、json `229D701B…AD875`。
 - **发布**：Steam 工坊正式条目 `3790420158` 已更新到 `v1.3.05.111.1`；工坊支持分支 `public`（max=public），BETA 条目不动。
 - **注意**：`CalyrexMod.json` 已加 `min_game_version=0.111.1`；版本字符串仍非 SemVer（加载器仅告警，不影响加载）。
+
+---
+
+## 14. 2026-12-11 交接：GitHub Release 资产补齐
+
+- 本轮（2026-12-06 ~ 2026-12-11）完成 `v1.3.05.111.1`（STS2 v0.111.1 public）的 Steam + GitHub 发布；完整工作区级记录见 `D:\vibeprograms\AGENTS.md`。
+- 分支 `public-0.111`（HEAD `7e3c738`）；tag `v1.3.05.111.1` → `8b3bf92`；Release id `475375823`。
+- Release 三资产已上传并校验 digest：dll `8A4DB5D5…BB25A`（414,720 B）、pck `CAE91FF5…C19B8A0`（272,647,028 B）、json `229D701B…AD875`（326 B）。
+- json 资产使用仓库 326 B LF blob；工作区 CRLF 338 B 副本不要上传/不要用于哈希。
+- 实机验证范围：角色选择 / 复生之母 / 第一场战斗；长局、Boss、先古、联机、读档未测（下一步见根 AGENTS §7）。
